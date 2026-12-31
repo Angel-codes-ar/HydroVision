@@ -114,52 +114,16 @@ HydroVision/
 
 ## Getting Started
 
-### 1. Clone & install dependencies
-
 ```bash
 git clone https://github.com/Angel-codes-ar/HydroVision.git
 cd HydroVision
 npm ci
-```
-
-### 2. Configure environment variables
-
-Create a `.env.local` file in the project root with your Supabase credentials (never commit `.env.local`—`*.local` is ignored by `.gitignore`):
-
-```env
-# Client-side (safe to expose via Vite)
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-
-# Server-side only (Vercel / Node /api/* functions)
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-```
-
-> [!IMPORTANT]
-> **`SUPABASE_SERVICE_ROLE_KEY` must remain strictly server-side.** It is only read by Node serverless functions (`api/db-client.js`, `server/environment.js`), never prefixed with `VITE_`, and excluded from browser bundles by `vite.config.ts`. Never expose or commit it to GitHub.
-
-### 3. Run locally & build
-
-```bash
-# Start Vite dev server
 npm run dev
-
-# Typecheck and build for production
-npm run build
-
-# Lint codebase
-npm run lint
 ```
 
-### 4. Optional: Retrain or run the Python ML service
-
-```bash
-python -m pip install -r ml/training-requirements.txt
-python -m ml.train
-python -m uvicorn ml.service:app --port 8000
-```
+- **Environment variables:** Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env.local` for the frontend, plus `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` (server-side only—never expose via `VITE_` or commit `.env.local`).
+- **Build & lint:** `npm run build` · `npm run lint`
+- **Optional Python ML service:** `python -m pip install -r ml/training-requirements.txt && python -m ml.train && python -m uvicorn ml.service:app --port 8000`
 
 ---
 
