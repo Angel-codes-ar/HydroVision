@@ -1,23 +1,30 @@
 <div align="center">
   <img src="public/favicon.svg" alt="HydroVision Logo" width="76" height="76" />
   <h1>HydroVision</h1>
-  <p><strong>Urban Water Resilience, Rainwater Harvesting &amp; Flood-Risk Intelligence</strong></p>
+  <p><strong>Intelligent Water Management &amp; Environmental Risk Prediction</strong></p>
   <p>
-    Track rooftop water reserves, forecast building supply days, and pinpoint urban waterlogging
-    hotspots through interactive maps and machine-learning risk modeling.
+    HydroVision brings water resource monitoring, rainwater harvesting and environmental risk
+    assessment together in one platform. Track water availability, understand consumption patterns,
+    estimate future supply and explore urban waterlogging risks through interactive maps and
+    machine learning.
   </p>
 
   <p>
-    <a href="https://raincheck-v2p9.arcada.app/"><strong>Launch HydroVision ↗</strong></a>
-    &nbsp;·&nbsp;
-    <a href="https://raincheck-v2p9.arcada.app/app/overview"><strong>Demo Workspace ↗</strong></a>
-    &nbsp;·&nbsp;
-    <a href="https://raincheck-v2p9.arcada.app/map"><strong>Live Map ↗</strong></a>
+    <a href="https://raincheck-v2p9.arcada.app/"><strong>Live Demo ↗</strong></a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React-0F172A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+    <img src="https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet" />
   </p>
 </div>
 
 > [!NOTE]
-> **Simulation & Prototype Notice:** Monitoring locations are real cities, while environmental inputs, rainfall/incident histories, and sample building records are **simulated** (no live sensor, weather, or government alert feeds are connected). HydroVision is a planning and exploration prototype, not an emergency warning system.
+> **Prototype Notice:** HydroVision currently uses simulated environmental inputs, incident histories and sample building records. Its maps and predictions demonstrate the platform's intended capabilities and are not verified real-world risk assessments or emergency alerts.
 
 ---
 
