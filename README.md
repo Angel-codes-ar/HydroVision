@@ -18,6 +18,9 @@
   </p>
 </div>
 
+> [!NOTE]
+> **Simulation & Prototype Notice:** Monitoring locations are real cities, while environmental inputs, rainfall/incident histories, and sample building records are **simulated** (no live sensor, weather, or government alert feeds are connected). HydroVision is a planning and exploration prototype, not an emergency warning system.
+
 ---
 
 ## Visual Tour
@@ -41,7 +44,7 @@ Explore city-level and site-level monitoring zones over OpenStreetMap/CARTO tile
 
 ## Key Features
 
-- **Workspace Overview (`/app/overview`)** — Real-time portfolio KPIs, 6-month usage vs. collection trends, risk distribution, critical storage alerts, and global quick search (`Ctrl/⌘ + K`).
+- **Workspace Overview (`/app/overview`)** — Portfolio KPIs, 6-month usage vs. collection trends, risk distribution, critical storage alerts, and global quick search (`Ctrl/⌘ + K`).
 - **Water Resources & Building Storage (`/app/water`, `/app/buildings`)** — Register buildings with roof area, material runoff coefficients, tank capacity, and daily consumption logs to track remaining days of supply.
 - **Resource Optimisation (`/app/optimisation`)** — Model conservation targets and explore how usage reductions extend reserve days without altering historical logs.
 - **ML Risk Prediction (`/app/risk`)** — Interactive 72-tree Random Forest classifier evaluating rainfall intensity, 24-hour rainfall, incident history, drainage capacity, elevation, and vulnerability, complete with per-feature path contributions.
@@ -55,16 +58,16 @@ Explore city-level and site-level monitoring zones over OpenStreetMap/CARTO tile
 
 ```mermaid
 flowchart LR
-  UI["React 19 + TypeScript + Vite<br/>(Three.js · Leaflet · Recharts)"]
-  API["Serverless JS API (/api/*)<br/>Buildings · Zones · Workspace"]
+  UI["React 19 + TypeScript + Vite<br/>Three.js · Leaflet · Recharts"]
+  API["Vercel Serverless JS (/api/*)<br/>Buildings · Zones · Workspace"]
   PRED["POST /api/predict<br/>Portable Random Forest (Node)"]
-  PY["Optional FastAPI Service<br/>(ml/service.py)"]
+  PY["Optional FastAPI ML Service<br/>(ml/service.py)"]
   DB["Supabase<br/>Auth · PostgreSQL · RLS"]
 
   UI --> API
   UI --> PRED
   API --> DB
-  UI -. "vite --mode fastapi" .-> PY
+  UI -.->|vite --mode fastapi| PY
 ```
 
 ---
@@ -121,13 +124,21 @@ npm ci
 
 ### 2. Configure environment variables
 
-Create a `.env.local` file in the project root with your Supabase credentials:
+Create a `.env.local` file in the project root with your Supabase credentials (never commit `.env.local`—`*.local` is ignored by `.gitignore`):
 
 ```env
+# Client-side (safe to expose via Vite)
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# Server-side only (Vercel / Node /api/* functions)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
+
+> [!IMPORTANT]
+> **`SUPABASE_SERVICE_ROLE_KEY` must remain strictly server-side.** It is only read by Node serverless functions (`api/db-client.js`, `server/environment.js`), never prefixed with `VITE_`, and excluded from browser bundles by `vite.config.ts`. Never expose or commit it to GitHub.
 
 ### 3. Run locally & build
 
