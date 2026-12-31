@@ -1,25 +1,20 @@
 <div align="center">
   <img src="public/favicon.svg" alt="HydroVision Logo" width="76" height="76" />
   <h1>HydroVision</h1>
-  <p><strong>Smarter Water. Safer Cities.</strong></p>
+  <p><strong>Urban Water Resilience, Rainwater Harvesting &amp; Flood-Risk Intelligence</strong></p>
   <p>
-    An AI-assisted urban water monitoring, rooftop rainwater harvesting, demand forecasting,
-    and waterlogging risk-prediction workspace.
+    Track rooftop water reserves, forecast building supply days, and pinpoint urban waterlogging
+    hotspots through interactive maps and machine-learning risk modeling.
   </p>
 
   <p>
-    <a href="https://raincheck-v2p9.arcada.app/">
-      <img src="https://img.shields.io/badge/Live%20Demo-raincheck--v2p9.arcada.app-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
-    </a>
-  </p>
-
-  <p>
-    <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
-    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/Supabase-Postgres%20%26%20Auth-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
-    <img src="https://img.shields.io/badge/ML-scikit--learn%20%2F%20FastAPI-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+    <a href="https://raincheck-v2p9.arcada.app/"><strong>Launch HydroVision ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://raincheck-v2p9.arcada.app/app/overview"><strong>Demo Workspace ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://raincheck-v2p9.arcada.app/map"><strong>Live Map ↗</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#getting-started"><strong>Local Setup</strong></a>
   </p>
 </div>
 
