@@ -13,8 +13,6 @@
     <a href="https://raincheck-v2p9.arcada.app/app/overview"><strong>Demo Workspace ↗</strong></a>
     &nbsp;·&nbsp;
     <a href="https://raincheck-v2p9.arcada.app/map"><strong>Live Map ↗</strong></a>
-    &nbsp;·&nbsp;
-    <a href="#getting-started"><strong>Local Setup</strong></a>
   </p>
 </div>
 
@@ -109,21 +107,6 @@ HydroVision/
 ├── server/       # Shared Node helpers, env handling, and model loader
 └── src/          # React + TypeScript application (pages, contexts, styles, lib)
 ```
-
----
-
-## Getting Started
-
-```bash
-git clone https://github.com/Angel-codes-ar/HydroVision.git
-cd HydroVision
-npm ci
-npm run dev
-```
-
-- **Environment variables:** Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env.local` for the frontend, plus `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` (server-side only—never expose via `VITE_` or commit `.env.local`).
-- **Build & lint:** `npm run build` · `npm run lint`
-- **Optional Python ML service:** `python -m pip install -r ml/training-requirements.txt && python -m ml.train && python -m uvicorn ml.service:app --port 8000`
 
 ---
 
